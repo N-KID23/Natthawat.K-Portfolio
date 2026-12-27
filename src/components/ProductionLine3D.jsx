@@ -220,23 +220,28 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 860;
-    const height = 430;
+    const getSize = () => ({
+      w: container.clientWidth || 860,
+      h: container.clientHeight || 300,
+    });
+
+    const { w: initW, h: initH } = getSize();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#f8fafc');
 
-    // Isometric-feel camera
-    const aspect = width / height;
-    const d = 10.6;
-    const camera = new THREE.OrthographicCamera(
-      -d * aspect,
-      d * aspect,
-      d,
-      -d,
-      0.1,
-      100
-    );
+    // Isometric-feel camera with responsive auto-fit for narrow mobile screens
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+    const updateFrustum = (w, h) => {
+      const asp = w / Math.max(h, 1);
+      const viewD = Math.max(10.6, 15.2 / asp);
+      camera.left = -viewD * asp;
+      camera.right = viewD * asp;
+      camera.top = viewD;
+      camera.bottom = -viewD;
+      camera.updateProjectionMatrix();
+    };
+    updateFrustum(initW, initH);
 
     let yaw = Math.PI / 4; // 45-degree classic isometric angle
     const pitch = 0.62;
@@ -258,7 +263,7 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
     } catch {
       return;
     }
-    renderer.setSize(width, height);
+    renderer.setSize(initW, initH);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -528,18 +533,16 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 860;
-      const asp = w / height;
-      camera.left = -d * asp;
-      camera.right = d * asp;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
+      const { w, h } = getSize();
+      updateFrustum(w, h);
+      renderer.setSize(w, h);
+      projectPins();
     };
     window.addEventListener('resize', handleResize);
 
     // Project 3D pin coordinates to 2D overlay labels
     const projectPins = () => {
-      const w = container.clientWidth || 860;
+      const { w, h } = getSize();
       const projected = SENSOR_POINTS.map((sp) => {
         const v = sensorRefs[sp.key].pos.clone().project(camera);
         return {
@@ -547,7 +550,7 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
           label: sp.label,
           shortName: sp.shortName,
           left: (v.x * 0.5 + 0.5) * w,
-          top: (-v.y * 0.5 + 0.5) * height,
+          top: (-v.y * 0.5 + 0.5) * h,
         };
       });
       setPins(projected);
@@ -604,12 +607,15 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-inner">
-      <div ref={containerRef} className="h-[430px] w-full cursor-grab active:cursor-grabbing" />
+      <div
+        ref={containerRef}
+        className="h-[300px] w-full cursor-grab touch-pan-y active:cursor-grabbing sm:h-[430px]"
+      />
 
       {/* Top HUD Tag */}
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">
-        <span className="h-2 w-2 rounded-full bg-emerald-500" />
-        Three.js Isometric Smart Factory •{' '}
+      <div className="pointer-events-none absolute left-2 top-2 flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-2 py-1 font-mono text-[10px] font-medium text-slate-700 shadow-sm backdrop-blur sm:left-3 sm:top-3 sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+        <span className="hidden sm:inline">Three.js Isometric Smart Factory • </span>
         {lang === 'th' ? 'ลากเพื่อหมุน / คลิกจุด P1-P3' : 'Drag to rotate / Click P1-P3'}
       </div>
 
@@ -629,7 +635,7 @@ export default function ProductionLine3D({ zones, activeZone, onSelectZone, lang
               top: `${pin.top}px`,
               transform: 'translate(-50%, -100%)',
             }}
-            className={`absolute z-10 flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-1 font-mono text-[10px] shadow-md backdrop-blur transition hover:scale-105 ${
+            className={`absolute z-10 flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[9px] shadow-md backdrop-blur transition hover:scale-105 sm:gap-1.5 sm:rounded-lg sm:px-2 sm:py-1 sm:text-[10px] ${
               isSel
                 ? 'border-slate-900 bg-slate-900 text-white'
                 : isWarn
