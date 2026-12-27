@@ -15,6 +15,8 @@ import DashboardDemo from './components/DashboardDemo';
 import NetworkFlowDiagram from './components/NetworkFlowDiagram';
 import ProjectCard from './components/ProjectCard';
 import ProjectModal from './components/ProjectModal';
+import Reveal from './components/Reveal';
+import TerminalTypewriter from './components/TerminalTypewriter';
 import {
   education,
   experience,
@@ -63,10 +65,10 @@ export default function App() {
       <Navbar lang={lang} setLang={setLang} text={text} shortName={profile.shortName} />
 
       {/* Hero */}
-      <section className="grid-bg border-b border-slate-200 bg-white">
+      <section className="grid-bg hero-ambient border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <div className="animate-fade-up flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-sky-600 shadow-lg ring-1 ring-slate-200 sm:h-28 sm:w-28">
                 <img
                   src="./images/profile-comics.jpg"
@@ -87,14 +89,23 @@ export default function App() {
               </div>
             </div>
 
-            <p className="mt-4 text-base font-medium text-slate-700 sm:text-lg">
+            <p
+              style={{ animationDelay: '100ms' }}
+              className="animate-fade-up mt-4 text-base font-medium text-slate-700 sm:text-lg"
+            >
               {profile.role[lang]}
             </p>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p
+              style={{ animationDelay: '180ms' }}
+              className="animate-fade-up mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base"
+            >
               {profile.summary[lang]}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div
+              style={{ animationDelay: '260ms' }}
+              className="animate-fade-up mt-7 flex flex-wrap gap-3"
+            >
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
@@ -129,49 +140,34 @@ export default function App() {
           </div>
 
           {/* Terminal Overview Card */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-slate-100 shadow-lg">
-              <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                </div>
-                <span className="font-mono text-[11px] text-slate-400">{text.hero.terminalTitle}</span>
-              </div>
-              <div className="space-y-2 p-5 font-mono text-xs leading-relaxed">
-                <p className="text-slate-400">$ whoami</p>
-                <p className="text-emerald-400">natthawat.k — Staff Engineer (Manufacturing IT)</p>
-                <p className="pt-2 text-slate-400">$ stack --core</p>
-                <p className="text-slate-200">web: React, Next.js, Vite, FastAPI, GAS</p>
-                <p className="text-slate-200">db : PostgreSQL, MySQL, Kintone, Grafana</p>
-                <p className="text-slate-200">net: Linux, Docker, VLAN, Firewall, PPSK</p>
-                <p className="text-slate-200">iot: ESP32/8266, MQTT, Node-RED, Local LLM</p>
-                <p className="pt-2 text-slate-400">$ location</p>
-                <p className="text-sky-300">{profile.location[lang]}</p>
-              </div>
-            </div>
+          <div style={{ animationDelay: '220ms' }} className="animate-fade-up lg:col-span-5">
+            <TerminalTypewriter
+              title={text.hero.terminalTitle}
+              location={profile.location[lang]}
+            />
           </div>
         </div>
 
         {/* Highlights Strip */}
         <div className="border-t border-slate-200 bg-slate-50/70">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 sm:px-6 lg:grid-cols-4">
-            {profile.highlights.map((h) => (
-              <div key={h.label.en}>
+            {profile.highlights.map((h, idx) => (
+              <Reveal key={h.label.en} delay={idx * 70}>
                 <p className="font-mono text-[11px] uppercase tracking-wide text-slate-500">
                   {h.label[lang]}
                 </p>
                 <p className="mt-0.5 text-lg font-bold text-slate-900">{h.value[lang]}</p>
                 <p className="text-xs text-slate-600">{h.note[lang]}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Interactive Dashboard Demo */}
-      <DashboardDemo text={text} lang={lang} />
+      <Reveal className="min-w-0">
+        <DashboardDemo text={text} lang={lang} />
+      </Reveal>
 
       {/* Projects */}
       <section id="projects" className="border-y border-slate-200 bg-white">
@@ -208,21 +204,22 @@ export default function App() {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                lang={lang}
-                viewDetailLabel={text.projects.viewDetail}
-                onSelect={setSelectedProject}
-              />
+            {filteredProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 70} className="h-full min-w-0">
+                <ProjectCard
+                  project={project}
+                  lang={lang}
+                  viewDetailLabel={text.projects.viewDetail}
+                  onSelect={setSelectedProject}
+                />
+              </Reveal>
             ))}
           </div>
 
           {/* Network Topology & VLAN Flow Chart */}
-          <div className="mt-10">
+          <Reveal delay={120} className="mt-10">
             <NetworkFlowDiagram lang={lang} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -237,10 +234,16 @@ export default function App() {
         <p className="mt-2 text-sm text-slate-600 sm:text-base">{text.skills.subtitle}</p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div
+          {skillGroups.map((group, idx) => (
+            <Reveal
               key={group.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              delay={idx * 60}
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+              }}
+              className="card-hover spotlight-card h-full min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
             >
               <h3 className="text-sm font-bold text-slate-900">{group.title}</h3>
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -253,7 +256,7 @@ export default function App() {
                   </span>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -261,16 +264,18 @@ export default function App() {
       {/* Experience & Education */}
       <section id="experience" className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-            {text.experience.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            {text.experience.title}
-          </h2>
+          <Reveal>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {text.experience.eyebrow}
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {text.experience.title}
+            </h2>
+          </Reveal>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
             {/* Work */}
-            <div className="lg:col-span-8">
+            <Reveal delay={60} className="min-w-0 lg:col-span-8">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                 <Briefcase className="h-4 w-4 text-slate-600" />
                 {text.experience.workTitle}
@@ -298,10 +303,10 @@ export default function App() {
                   ))}
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Education & Personal Photo */}
-            <div className="space-y-6 lg:col-span-4">
+            <Reveal delay={120} className="min-w-0 space-y-6 lg:col-span-4">
               <div>
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                   <GraduationCap className="h-4 w-4 text-slate-600" />
@@ -367,14 +372,14 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Contact */}
       <section id="contact" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+        <Reveal className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
               {text.contact.eyebrow}
@@ -438,7 +443,7 @@ export default function App() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <footer className="border-t border-slate-200 bg-white">

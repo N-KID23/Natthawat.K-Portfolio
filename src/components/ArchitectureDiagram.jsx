@@ -52,7 +52,7 @@ export default function ArchitectureDiagram({ type, compact = false }) {
 
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-slate-50/90 ${
+      className={`w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/90 ${
         compact ? 'p-3' : 'p-4 sm:p-5'
       }`}
     >

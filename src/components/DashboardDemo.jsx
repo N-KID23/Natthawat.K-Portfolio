@@ -34,6 +34,7 @@ import {
 } from '../data/portfolio';
 import ProductionLine3D from './ProductionLine3D';
 import NgCaseModal from './NgCaseModal';
+import CountUp from './CountUp';
 
 const LINES = ['A', 'B', 'C'];
 
@@ -197,7 +198,7 @@ export default function DashboardDemo({ text, lang }) {
             Average Yield ({lineFilter === 'ALL' ? 'All' : `Line ${lineFilter}`})
           </p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            {totals.avgYield}%
+            <CountUp value={Number(totals.avgYield)} decimals={2} suffix="%" />
           </p>
           <p className="mt-1 text-xs text-slate-500">
             Output {totals.output.toLocaleString()} • NG {totals.ng.toLocaleString()}{' '}
@@ -210,7 +211,7 @@ export default function DashboardDemo({ text, lang }) {
             Average OEE
           </p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            {totals.avgOee}%
+            <CountUp value={Number(totals.avgOee)} decimals={1} suffix="%" />
           </p>
           <p className="mt-1 text-xs text-slate-500">Availability × Perf × Quality</p>
         </div>
@@ -220,7 +221,7 @@ export default function DashboardDemo({ text, lang }) {
             Total Downtime
           </p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            {totals.downtime} min
+            <CountUp value={totals.downtime} suffix=" min" />
           </p>
           <p className="mt-1 text-xs text-slate-500">
             {lang === 'th' ? 'รอบ 7 วัน (ข้อมูลจำลอง)' : '7-day sample window'}
@@ -244,7 +245,10 @@ export default function DashboardDemo({ text, lang }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 font-mono text-xs text-slate-600">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              </span>
               <span>production.sqlite / line-telemetry</span>
             </div>
 
@@ -674,7 +678,10 @@ export default function DashboardDemo({ text, lang }) {
       <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2 font-mono text-xs text-slate-600">
-            <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-500" />
+            </span>
             <span>env-monitor.sqlite / {activeEnv.sensor}</span>
           </div>
 
