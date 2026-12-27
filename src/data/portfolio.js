@@ -1,7 +1,11 @@
 export const profile = {
   email: 'natthawatkud23@gmail.com',
   phone: '096-4699493',
-  github: 'https://github.com/',
+  github: 'https://n-kid23.github.io/Natthawat.K-Portfolio/',
+  cv: {
+    th: 'https://drive.google.com/file/d/1HkpeYPyFsmxzYoBWo55joy_cB53sRjvF/view?usp=drive_link',
+    en: 'https://drive.google.com/file/d/19ZQ6EbRuwR0TaTKOlJT9kYjEcBjI9k58/view?usp=drive_link',
+  },
   location: {
     th: 'อ.บางปะอิน จ.พระนครศรีอยุธยา',
     en: 'Bang Pa-in, Phra Nakhon Si Ayutthaya, Thailand',
@@ -40,6 +44,7 @@ export const uiText = {
       badge: 'Manufacturing IT • Full-Stack • Network • IIoT',
       ctaProjects: 'ดูตัวอย่างผลงาน',
       ctaDemo: 'ดู Mock Dashboard',
+      ctaCv: 'ดู CV (PDF)',
       copyEmail: 'คัดลอกอีเมล',
       copied: 'คัดลอกแล้ว',
       terminalTitle: 'system-overview.sh',
@@ -134,6 +139,7 @@ export const uiText = {
       badge: 'Manufacturing IT • Full-Stack • Network • IIoT',
       ctaProjects: 'View Projects',
       ctaDemo: 'Open Mock Dashboard',
+      ctaCv: 'View CV (PDF)',
       copyEmail: 'Copy Email',
       copied: 'Copied',
       terminalTitle: 'system-overview.sh',
@@ -397,8 +403,8 @@ export const skillGroups = [
 export const experience = {
   company: 'NMB-MinebeaMitsumi',
   period: {
-    th: 'มกราคม 2567 – ปัจจุบัน',
-    en: 'Jan 2024 – Present',
+    th: 'กุมภาพันธ์ 2567 – ปัจจุบัน',
+    en: 'Feb 2024 – Present',
   },
   role: {
     th: 'Staff Engineer (Full-Stack Developer, IT Network & IIoT)',

@@ -4,6 +4,7 @@ import {
   Briefcase,
   Check,
   Copy,
+  FileText,
   GraduationCap,
   Mail,
   MapPin,
@@ -24,7 +25,17 @@ import {
 } from './data/portfolio';
 
 export default function App() {
-  const [lang, setLang] = useState('th');
+  const [lang, setLangState] = useState(() => {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    return param === 'en' || param === 'th' ? param : 'en';
+  });
+
+  const setLang = (next) => {
+    setLangState(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', next);
+    window.history.replaceState({}, '', url);
+  };
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -96,6 +107,15 @@ export default function App() {
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
               >
                 {text.hero.ctaDemo}
+              </a>
+              <a
+                href={profile.cv[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-red-600 bg-red-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:border-red-700 hover:bg-red-700"
+              >
+                <FileText className="h-4 w-4" />
+                {text.hero.ctaCv}
               </a>
               <button
                 type="button"
@@ -407,6 +427,15 @@ export default function App() {
               <p className="mt-1.5 text-sm font-semibold text-slate-900">
                 {profile.location[lang]}
               </p>
+              <a
+                href={profile.cv[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700 hover:underline"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                {text.hero.ctaCv} ({lang.toUpperCase()})
+              </a>
             </div>
           </div>
         </div>
